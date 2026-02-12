@@ -1,0 +1,59 @@
+// =====================================
+// Autor: Santiago Siquerios Cristofer Joel
+// Materia: Lenguaje de Interfaz
+// Grupo: 3pm a 4pm 
+// Fecha: 11/02/2026
+// Arquitectura: ARM64 (AArch64)
+// Descripción: En este programa se hizo un enlace de la computadora al celular con Termux para realizar una VPN.
+// https://asciinema.org/connect/01dd6381-4024-4d28-b874-3ee6b14a4c8e
+
+// -------------------------------------
+// Solución en alto nivel (ejemplo Python)
+//
+// 1. Leer valor de entrada
+// 2. Procesar el dato
+// 3. Mostrar el resultado
+// 4. Terminar el programa
+// AQUI EL ESTUDIANTE PUEDE PONER SOLUCION EN PYTHON, JAVA, RUST, GO, ETC. 
+// SON COMENTARIOS DE SU EQUIVALENCIA DEL PROGRAMA.
+// -------------------------------------
+
+.section .text
+.global _start
+
+_start:
+    // Inicializar registros
+    mov x0, #0          // Registro x0 usado para código de salida
+
+    // Lógica principal del programa
+    // (describir qué hace este bloque)
+
+    // Finalizar el programa
+    mov x8, #93         // syscall: exit
+    svc #0
+
+
+//---------------------------------------
+//El código ARM64
+
+Unpacking mandoc (1.14.6-6) ...
+Setting up binutils-libs (2.45.1) ...
+Setting up mandoc (1.14.6-6) ...
+Setting up binutils-bin (2.45.1) ...
+Setting up binutils (2.45.1) ...
+~ $ nano hola.s
+~ $
+~ $ as -o hola.o hola.s
+~ $ ld -pie -o hola hola.o
+~ $ ./hola
+Hola mundo desde ARM64 en Termux
+~ $ file hola
+hola: ELF shared object, 64-bit LSB arm64, dynamic (/lib/ld-linux-aarch64.so.1), not stripped
+~ $ exit
+exit
+asciinema: recording finished
+(s)ave locally, (u)pload to asciinema.org, (d)iscard
+[s,u,d]? u
+View the recording at:
+
+    https://asciinema.org/a/xc2B6EZv5x8jhvWL
